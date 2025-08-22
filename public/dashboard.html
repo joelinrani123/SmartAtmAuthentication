@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart ATM - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Welcome to Smart ATM</h2>
+  <button onclick="checkBalance()">Check Balance</button>
+
+  <div id="result"></div>
+
+  <script>
+    function checkBalance() {
+      const cardNumber = prompt("Enter your card number:");
+      fetch(`/balance/${cardNumber}`)
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("result").innerHTML =
+            "💰 Balance: " + data.balance;
+        });
+    }
+  </script>
+</body>
+</html>
